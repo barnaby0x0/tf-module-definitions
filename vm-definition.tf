@@ -135,6 +135,8 @@ locals {
           hostname = coalesce(config.replicas, 0) >= 1 ? "${config.hostname}-${i + 1}" : config.hostname
           vm_id    = config.vm_id + i
 
+          vm_tags = sort(config.vm_tags)
+
 
           # Adaptation des adresses IP (incrémentation du dernier octet)
           network_devices = {
