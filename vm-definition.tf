@@ -12,7 +12,10 @@ variable "vm_configs" {
     cpu_type         = optional(string, "x86-64-v2-AES")
     cpu_cores        = number
     cpu_sockets      = number
-    memory           = number
+    memory = object({
+      dedicated = number
+      floating = number
+    })
     vm_user          = string
     agent            = optional(bool, true)
     firewall_enabled = optional(bool, false)
