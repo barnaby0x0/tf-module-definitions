@@ -99,7 +99,7 @@ locals {
       merge(
         config,
         {
-          MAGIC    = coalesce(config.replicas, 0) >= 1 ? "${config.MAGIC}_${i + 1}" : config.MAGIC
+          index    = coalesce(config.replicas, 0) >= 1 ? "${i}" : 0
           id       = coalesce(config.replicas, 0) >= 1 ? "${config.id}_${i + 1}" : config.id
           hostname = coalesce(config.replicas, 0) >= 1 ? "${config.hostname}-${i + 1}" : config.hostname
           vm_id    = config.vm_id + i
@@ -125,6 +125,12 @@ locals {
       )
     ]
   ])
+
+
+  # configs = [
+  #   for file in local.expanded_ct_configs :
+  #     base64encode(templatefile(file, local.merged_template_vars))
+  # ]  
 }
 
 output "expanded_ct_configs" {
