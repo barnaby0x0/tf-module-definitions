@@ -2,6 +2,7 @@ variable "ct_configs" {
   description = "List of Containers configurations"
   default     = []
   type = list(object({
+    index       = number
     id          = string
     replicas    = optional(number)
     vm_id       = number
