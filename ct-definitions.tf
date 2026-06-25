@@ -3,6 +3,7 @@ variable "ct_configs" {
   default     = []
   type = list(object({
     id          = string
+    index       = number
     replicas    = optional(number)
     vm_id       = number
     description = string
@@ -85,7 +86,6 @@ variable "ct_configs" {
     hook_script_file_id = optional(string)
     provision = optional(object({
       enable     = bool
-      index      = number
       connection = object({ interface = string })
       inline     = optional(list(string))
     }))
