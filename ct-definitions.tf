@@ -2,7 +2,6 @@ variable "ct_configs" {
   description = "List of Containers configurations"
   default     = []
   type = list(object({
-    index       = number
     id          = string
     replicas    = optional(number)
     vm_id       = number
@@ -86,6 +85,7 @@ variable "ct_configs" {
     hook_script_file_id = optional(string)
     provision = optional(object({
       enable     = bool
+      index      = number
       connection = object({ interface = string })
       inline     = optional(list(string))
     }))
