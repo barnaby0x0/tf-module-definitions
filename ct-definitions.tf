@@ -100,7 +100,7 @@ locals {
       merge(
         config,
         {
-          index    = coalesce(config.replicas, 0) >= 1 ? "${i}" : 0
+          index    = coalesce(config.replicas, 0) >= 1 ? "${config.index + i}" : config.index
           id       = coalesce(config.replicas, 0) >= 1 ? "${config.id}_${i + 1}" : config.id
           hostname = coalesce(config.replicas, 0) >= 1 ? "${config.hostname}-${i + 1}" : config.hostname
           vm_id    = config.vm_id + i
