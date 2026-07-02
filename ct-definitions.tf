@@ -55,10 +55,10 @@ variable "ct_configs" {
       datastore_id = string
       size         = number
     }))
-    mount_points = map(object({
+    mount_points = optional(map(object({
       volume = string
       path   = string
-    }))
+    })))
 
     unprivileged = bool
     # enable_provision = optional(bool, false)
