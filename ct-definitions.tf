@@ -55,7 +55,7 @@ variable "ct_configs" {
       datastore_id = string
       size         = number
     }))
-    mount_point = map(object({
+    mount_points = map(object({
       volume = string
       path   = string
     }))
