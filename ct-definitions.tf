@@ -58,6 +58,7 @@ variable "ct_configs" {
     mount_points = optional(map(object({
       volume = string
       path   = string
+      size   = optional(string)
     })))
 
     unprivileged = bool
