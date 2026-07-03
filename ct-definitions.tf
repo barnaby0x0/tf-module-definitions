@@ -96,6 +96,7 @@ variable "ct_configs" {
     }))
     template = optional(bool, false)
     post_template = optional(bool, false)
+    hooked = optional(bool, false)
   }))
 }
 
