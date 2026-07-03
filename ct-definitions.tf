@@ -95,6 +95,7 @@ variable "ct_configs" {
       inline     = optional(list(string))
     }))
     template = optional(bool, false)
+    post_template = optional(bool, false)
   }))
 }
 
