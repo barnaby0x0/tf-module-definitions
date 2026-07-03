@@ -94,6 +94,7 @@ variable "ct_configs" {
       connection = object({ interface = string })
       inline     = optional(list(string))
     }))
+    template = optional(bool, false)
   }))
 }
 
