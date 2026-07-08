@@ -56,9 +56,10 @@ variable "ct_configs" {
       size         = number
     }))
     mount_points = optional(map(object({
-      volume = string
-      path   = string
-      size   = optional(string)
+      volume    = string
+      path      = string
+      size      = optional(string)
+      read_only = optional(bool)
     })))
 
     unprivileged = bool
@@ -94,9 +95,9 @@ variable "ct_configs" {
       connection = object({ interface = string })
       inline     = optional(list(string))
     }))
-    template = optional(bool, false)
+    template      = optional(bool, false)
     post_template = optional(bool, false)
-    hooked = optional(bool, false)
+    hooked        = optional(bool, false)
   }))
 }
 
