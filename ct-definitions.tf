@@ -95,12 +95,12 @@ variable "ct_configs" {
     })
 
     deploy              = bool
-    restart_before_provision = optional(bool, false)
     hook_script_file_id = optional(string)
     provision = optional(object({
       enable     = bool
       connection = object({ interface = string })
       inline     = optional(list(string))
+      restart_before_provision = optional(bool, false)
     }))
     template      = optional(bool, false)
     post_template = optional(bool, false)
