@@ -61,6 +61,11 @@ variable "ct_configs" {
       size      = optional(string)
       read_only = optional(bool)
     })))
+    idmaps = optional(map(object({
+      container_id = number
+      host_id      = number
+      size         = number
+    })))
 
     unprivileged = bool
     # enable_provision = optional(bool, false)
