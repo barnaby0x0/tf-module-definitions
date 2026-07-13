@@ -62,6 +62,7 @@ variable "ct_configs" {
       read_only = optional(bool)
     })))
     idmaps = optional(map(object({
+      type         = string
       container_id = number
       host_id      = number
       size         = number
