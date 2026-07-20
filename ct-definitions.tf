@@ -51,7 +51,7 @@ variable "ct_configs" {
       address = string
       gateway = string
     }))
-    dns = optional(map(object({
+    dns = optional(list(object({
       domain  = optional(string)
       server  = optional(string)
       servers = optional(list(string))
