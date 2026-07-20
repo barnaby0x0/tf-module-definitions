@@ -51,6 +51,11 @@ variable "ct_configs" {
       address = string
       gateway = string
     }))
+    dns = optional(map(object({
+      domain  = optional(string)
+      server  = optional(string)
+      servers = optional(list(string))
+    })))
     disks = map(object({
       datastore_id = string
       size         = number
@@ -97,9 +102,9 @@ variable "ct_configs" {
     deploy              = bool
     hook_script_file_id = optional(string)
     provision = optional(object({
-      enable     = bool
-      connection = object({ interface = string })
-      inline     = optional(list(string))
+      enable                   = bool
+      connection               = object({ interface = string })
+      inline                   = optional(list(string))
       restart_before_provision = optional(bool, false)
     }))
     template      = optional(bool, false)
