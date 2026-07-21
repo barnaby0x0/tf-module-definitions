@@ -11,7 +11,7 @@ variable "ct_configs" {
     tags        = list(string)
     hostname    = string
     # entrypoint       = optional(string)
-    firewall_enabled = optional(bool, false)
+    # firewall_enabled = optional(bool, false)
     secgroups = optional(list(object({
       enabled        = optional(bool)
       comment        = optional(string)
