@@ -35,7 +35,6 @@ variable "ct_configs" {
     })))
     fw_options = optional(object({
       dhcp          = optional(bool, true)
-      enabled       = optional(bool, false)
       ipfilter      = optional(bool, false)
       log_level_in  = optional(string, "nolog")
       log_level_out = optional(string, "nolog")
