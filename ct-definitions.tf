@@ -44,7 +44,7 @@ variable "ct_configs" {
       input_policy  = optional(string, "DROP")
       output_policy = optional(string, "ACCEPT")
       radv          = optional(bool, false)
-    })))
+    })), {})
     cpu = optional(object({
       architecture = optional(string)
       cores        = optional(number)
