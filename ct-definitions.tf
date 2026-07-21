@@ -33,6 +33,18 @@ variable "ct_configs" {
       macro          = optional(string)
       security_group = optional(string)
     })))
+    fw_options = optional(list(object({
+      dhcp          = optional(bool)
+      enabled       = optional(bool)
+      ipfilter      = optional(bool)
+      log_level_in  = optional(string, "DROP")
+      log_level_out = optional(string, "ACCEPT")
+      macfilter     = optional(bool)
+      ndp           = optional(bool)
+      input_policy  = optional(string, "nolog")
+      output_policy = optional(string, "nolog")
+      radv          = optional(bool)
+    })))
     cpu = optional(object({
       architecture = optional(string)
       cores        = optional(number)
