@@ -33,7 +33,7 @@ variable "ct_configs" {
       macro          = optional(string)
       security_group = optional(string)
     })))
-    fw_options = optional(list(object({
+    fw_options = optional(object({
       dhcp          = optional(bool, true)
       enabled       = optional(bool, false)
       ipfilter      = optional(bool, false)
@@ -44,7 +44,7 @@ variable "ct_configs" {
       input_policy  = optional(string, "DROP")
       output_policy = optional(string, "ACCEPT")
       radv          = optional(bool, false)
-    })), [])
+    }), {})
     cpu = optional(object({
       architecture = optional(string)
       cores        = optional(number)
