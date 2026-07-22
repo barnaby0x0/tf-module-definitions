@@ -5,7 +5,7 @@ variable "net_configs" {
     zones = optional(list(object({
       id          = string
       mtu         = optional(number)
-      dhcp        = optional(string, "dnsmasq")
+      dhcp        = optional(string)
       ipam        = optional(string)
       dns         = optional(string)
       dns_zone    = optional(string)
