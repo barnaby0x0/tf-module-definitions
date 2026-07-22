@@ -3,9 +3,14 @@ variable "net_configs" {
   default     = []
   type = list(object({
     zones = optional(list(object({
-      id  = string
-      mtu = optional(number)
-      dhcp = optional(string, "dnsmasq")
+      id          = string
+      mtu         = optional(number)
+      dhcp        = optional(string, "dnsmasq")
+      ipam        = optional(string)
+      dns         = optional(string)
+      dns_zone    = optional(string)
+      nodes       = optional(list(string))
+      reverse_dns = optional(string)
     })))
     vnets = optional(list(object({
       id   = string
