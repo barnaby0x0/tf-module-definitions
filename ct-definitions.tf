@@ -13,6 +13,7 @@ variable "ct_configs" {
     # En faire une liste 
     fw_alias = optional(object({
       enabled = optional(bool, false)
+      cidr = string
     }), { enabled = false })
     # entrypoint       = optional(string)
     # firewall_enabled = optional(bool, false)
