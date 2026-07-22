@@ -50,3 +50,7 @@ variable "net_security_groups" {
     }))
   }))
 }
+
+output "net_zones" {
+  value = var.net_zones
+}
