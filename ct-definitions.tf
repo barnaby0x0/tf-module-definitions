@@ -12,7 +12,7 @@ variable "ct_configs" {
     hostname    = string
     fw_alias = optional(object({
       enabled = optional(bool, false)
-    }))
+    }), { enabled = false })
     # entrypoint       = optional(string)
     # firewall_enabled = optional(bool, false)
     secgroups = optional(list(object({
