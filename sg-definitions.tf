@@ -1,7 +1,7 @@
 variable "sg_configs" {
   description = "Security groups configs list"
   default     = []
-  type = optional(list(object({
+  type = list(object({
     name    = string
     comment = string
     rules = list(object({
@@ -18,7 +18,7 @@ variable "sg_configs" {
       source  = optional(string)
       sport   = optional(string)
     }))
-  })))
+  }))
 }
 
 output "sg_configs" {
