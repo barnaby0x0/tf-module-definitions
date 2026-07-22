@@ -21,6 +21,10 @@ variable "net_configs" {
       vnet    = string
       gateway = string
       snat    = optional(bool, false)
+      dhcp_range = optional(object({
+        start_address = string
+        end_address   = string
+      }))
     })))
     security_groups = optional(list(object({
       name    = string
