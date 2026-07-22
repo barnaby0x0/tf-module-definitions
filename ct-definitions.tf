@@ -10,6 +10,7 @@ variable "ct_configs" {
     target_node = string
     tags        = list(string)
     hostname    = string
+    # En faire une liste 
     fw_alias = optional(object({
       enabled = optional(bool, false)
     }), { enabled = false })
