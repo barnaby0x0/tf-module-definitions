@@ -92,6 +92,6 @@ variable "net_configs" {
 #   }))
 # }
 
-# output "net_zones" {
-#   value = var.net_zones
-# }
+output "net_configs" {
+  value = var.net_configs
+}
