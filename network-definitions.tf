@@ -14,6 +14,7 @@ variable "net_configs" {
       cidr    = string
       vnet    = string
       gateway = string
+      snat    = optional(bool, false)
     })))
     security_groups = optional(list(object({
       name    = string
