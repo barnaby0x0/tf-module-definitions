@@ -1,4 +1,4 @@
-variable "net_configs" {
+variable "sg_configs" {
   description = "Security groups configs list"
   default     = []
   type = optional(list(object({
@@ -21,6 +21,6 @@ variable "net_configs" {
   })))
 }
 
-output "net_configs" {
-  value = var.net_configs
+output "sg_configs" {
+  value = var.sg_configs
 }
