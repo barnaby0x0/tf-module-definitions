@@ -5,6 +5,7 @@ variable "net_configs" {
     zones = optional(list(object({
       id  = string
       mtu = optional(number)
+      dhcp = optional(string, "dnsmasq")
     })))
     vnets = optional(list(object({
       id   = string
