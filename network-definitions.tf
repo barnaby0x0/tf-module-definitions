@@ -26,7 +26,14 @@ variable "net_configs" {
         end_address   = string
       }))
     })))
-
+    aliases = optional(list(object({
+      node_name    = optional(string)
+      vm_id        = optional(string)
+      container_id = optional(string)
+      name         = string
+      cidr         = string
+      comment      = optional(string)
+    })))
     cluster_secgroups = optional(list(object({
       name    = string
       comment = optional(string)
