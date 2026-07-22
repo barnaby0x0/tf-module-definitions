@@ -105,7 +105,7 @@ variable "vm_configs" {
       input_policy  = optional(string, "nolog")
       output_policy = optional(string, "nolog")
       radv          = optional(bool)
-    })))    
+    })))
     users = optional(list(object({
       name                = string
       password            = string
