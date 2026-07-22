@@ -10,7 +10,9 @@ variable "ct_configs" {
     target_node = string
     tags        = list(string)
     hostname    = string
-    alias       = optional(bool)
+    fw_alias = optional(object({
+      enabled = bool
+    }))
     # entrypoint       = optional(string)
     # firewall_enabled = optional(bool, false)
     secgroups = optional(list(object({
