@@ -26,7 +26,8 @@ variable "net_configs" {
         end_address   = string
       }))
     })))
-    security_groups = optional(list(object({
+
+    cluster_secgroups = optional(list(object({
       name    = string
       comment = optional(string)
       deploy  = optional(bool, true)
