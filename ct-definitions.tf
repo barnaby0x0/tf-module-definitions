@@ -68,11 +68,11 @@ variable "ct_configs" {
       address = string
       gateway = string
     }))
-    dns = optional(list(object({
+    dns = optional(object({
       domain  = optional(string)
       server  = optional(string)
       servers = optional(list(string))
-    })))
+    }))
     disks = map(object({
       datastore_id = string
       size         = number
