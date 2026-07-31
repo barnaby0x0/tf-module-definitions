@@ -26,6 +26,15 @@ variable "net_configs" {
         end_address   = string
       }))
     })))
+    ipsets = optional(list(object({
+      name    = optional(string)
+      comment = optional(string)
+      cidrs = optional(list(object({
+        name    = string
+        comment = optional(string)
+        nomatch = optional(bool)
+      })))
+    })))
     aliases = optional(list(object({
       node_name    = optional(string)
       vm_id        = optional(string)
