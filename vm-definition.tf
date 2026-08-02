@@ -93,19 +93,19 @@ variable "vm_configs" {
       sport          = optional(string)
       macro          = optional(string)
       security_group = optional(string)
-    })))
-    fw_options = optional(list(object({
-      dhcp          = optional(bool)
-      enabled       = optional(bool)
-      ipfilter      = optional(bool)
-      log_level_in  = optional(string, "DROP")
-      log_level_out = optional(string, "ACCEPT")
-      macfilter     = optional(bool)
-      ndp           = optional(bool)
-      input_policy  = optional(string, "nolog")
-      output_policy = optional(string, "nolog")
-      radv          = optional(bool)
-    })))
+    })))    
+    fw_options = optional(object({
+      dhcp          = optional(bool, true)
+      enabled       = optional(bool, false)
+      ipfilter      = optional(bool, false)
+      log_level_in  = optional(string, "nolog")
+      log_level_out = optional(string, "nolog")
+      macfilter     = optional(bool, true)
+      ndp           = optional(bool, true)
+      input_policy  = optional(string, "DROP")
+      output_policy = optional(string, "ACCEPT")
+      radv          = optional(bool, false)
+    }), {})    
     users = optional(list(object({
       name                = string
       password            = string
