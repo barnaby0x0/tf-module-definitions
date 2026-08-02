@@ -6,6 +6,11 @@ variable "vm_configs" {
     replicas    = optional(number)
     vm_id       = number
     hostname    = string
+    # En faire une liste 
+    fw_alias = optional(object({
+      enabled = optional(bool, false)
+      cidr    = string
+    }))    
     domain      = string
     bios        = optional(string, "seabios")
     boot_order  = optional(list(string))
