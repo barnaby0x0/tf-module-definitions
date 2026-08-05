@@ -3,7 +3,7 @@ variable "vm_configs" {
   default     = []
   type = list(object({
     id          = string
-    replicas    = optional(number, null)
+    replicas    = optional(number)
     vm_id       = number
     hostname    = string
     # En faire une liste 
