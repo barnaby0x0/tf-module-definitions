@@ -70,7 +70,7 @@ variable "ct_configs" {
     }))
     dns = optional(object({
       domain  = optional(string)
-      server  = optional(string)
+      # server  = optional(string)
       servers = optional(list(string))
     }))
     disks = map(object({
