@@ -62,10 +62,6 @@ variable "vm_configs" {
     target_node        = string
     target_node_domain = string
     dns_servers        = optional(list(string))
-    dns = optional(object({
-      domain  = optional(string)
-      servers = optional(list(string))
-    }))
     network_devices = optional(map(object({
       bridge    = string
       model     = optional(string, "virtio")
