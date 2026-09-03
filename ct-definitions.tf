@@ -69,7 +69,7 @@ variable "ct_configs" {
       gateway = string
     }))
     dns = optional(object({
-      domain  = optional(string)
+      domain = optional(string)
       # server  = optional(string)
       servers = optional(list(string))
     }))

@@ -2,15 +2,15 @@ variable "vm_configs" {
   description = "List of VM configurations"
   default     = []
   type = list(object({
-    id          = string
-    replicas    = optional(number)
-    vm_id       = number
-    hostname    = string
+    id       = string
+    replicas = optional(number)
+    vm_id    = number
+    hostname = string
     # En faire une liste 
     fw_alias = optional(object({
       enabled = optional(bool, false)
       cidr    = string
-    }))    
+    }))
     domain      = string
     bios        = optional(string, "seabios")
     boot_order  = optional(list(string))
@@ -62,6 +62,10 @@ variable "vm_configs" {
     target_node        = string
     target_node_domain = string
     dns_servers        = optional(list(string))
+    dns = optional(object({
+      domain  = optional(string)
+      servers = optional(list(string))
+    }))
     network_devices = optional(map(object({
       bridge    = string
       model     = optional(string, "virtio")
@@ -98,7 +102,7 @@ variable "vm_configs" {
       sport          = optional(string)
       macro          = optional(string)
       security_group = optional(string)
-    })))    
+    })))
     fw_options = optional(object({
       dhcp          = optional(bool, true)
       enabled       = optional(bool, false)
@@ -110,7 +114,7 @@ variable "vm_configs" {
       input_policy  = optional(string, "DROP")
       output_policy = optional(string, "ACCEPT")
       radv          = optional(bool, false)
-    }), {})    
+    }), {})
     users = optional(list(object({
       name                = string
       password            = string
