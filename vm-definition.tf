@@ -42,6 +42,16 @@ variable "vm_configs" {
       size      = number
       iothread  = bool
       discard   = string
+      speed = optional(object({
+        iops_read            = optional(number)
+        iops_read_burstable  = optional(number)
+        iops_write           = optional(number)
+        iops_write_burstable = optional(number)
+        read                 = optional(number)
+        read_burstable       = optional(number)
+        write                = optional(number)
+        write_burstable      = optional(number)
+      }))
     })))
     cdrom = optional(object({
       file_id = string
