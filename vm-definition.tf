@@ -51,7 +51,7 @@ variable "vm_configs" {
         read_burstable       = optional(number)
         write                = optional(number)
         write_burstable      = optional(number)
-      }), {})
+      }))
     })))
     cdrom = optional(object({
       file_id = string
