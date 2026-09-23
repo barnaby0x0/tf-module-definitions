@@ -77,6 +77,13 @@ variable "ct_configs" {
       datastore_id = string
       size         = number
     }))
+    device_passthrough = list(object({
+      deny_write = optional(bool, false)
+      gid        = optional(number)
+      uid        = optional(number)
+      mode       = optional(string)
+      path       = string
+    }))
     mount_points = optional(map(object({
       volume    = string
       path      = string
